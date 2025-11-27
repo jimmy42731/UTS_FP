@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman List</title>
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>Daftar Peminjaman</h2>
+    <a href="{% url 'peminjaman-tambah' %}">Tambah Peminjaman</a>
+    <ul>
+        {% for pinjam in object_list %}
+            <li>
+                <a href="{% url 'peminjaman-detail' pinjam.pk %}">
+                    {{ pinjam.anggota.nama_lengkap }} meminjam {{ pinjam.buku.judul }} ({{ pinjam.tanggal_pinjam|date:"d-m-Y H:i" }})
+                </a>
+            </li>
+        {% empty %}
+            <li>Belum ada peminjaman.</li>
+        {% endfor %}
+    </ul>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Anggota</title>
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>Daftar Anggota</h2>
+    <a href="{% url 'anggota-tambah' %}">Tambah Anggota</a>
+    <ul>
+    {% for anggota in object_list %}
+        <li><a href="{% url 'anggota-detail' anggota.pk %}">{{ anggota.nama_lengkap }}</a></li>
+    {% empty %}
+        <li>Belum ada anggota.</li>
+    {% endfor %}
+    </ul>
+    {% endblock %}
+</body>
+</html>

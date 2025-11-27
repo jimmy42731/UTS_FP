@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Peminjaman </title>
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>Detail Peminjaman</h2>
+    <p>Anggota: {{ object.anggota.nama_lengkap }}</p>
+    <p>Buku: {{ object.buku.judul }}</p>
+    <p>Tanggal Pinjam: {{ object.tanggal_pinjam }}</p>
+    <p>Tanggal Kembali: {{ object.tanggal_kembali|default:"Belum dikembalikan" }}</p>
+    <a href="{% url 'peminjaman-edit' object.pk %}">Edit</a> |
+    <a href="{% url 'peminjaman-hapus' object.pk %}">Hapus</a>
+    {% endblock %}
+</body>
+</html>

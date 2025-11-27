@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggota Detail</title>
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>{{ object.judul }}</h2>
+    <p>Penulis: {{ object.penulis }}</p>
+    <p>Status: {{ object.status }}</p>
+    <p>Tanggal Input: {{ object.tanggal_input }}</p>
+    <a href="{% url 'buku-edit' object.pk %}">Edit</a> |
+    <a href="{% url 'buku-hapus' object.pk %}">Hapus</a>
+    {% endblock %}
+</body>
+</html>

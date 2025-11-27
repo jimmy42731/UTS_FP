@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggota Detail</title>
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>{{ object.nama_lengkap }}</h2>
+    <p>Alamat: {{ object.alamat }}</p>
+    <p>Telepon: {{ object.no_telepon }}</p>
+    <p>Tanggal Daftar: {{ object.tanggal_daftar }}</p>
+    <a href="{% url 'anggota-edit' object.pk %}">Edit</a> |
+    <a href="{% url 'anggota-hapus' object.pk %}">Hapus</a>
+
+    <h3>Riwayat Peminjaman</h3>
+    <ul>
+    {% for pinjam in object.peminjaman.all %}
+        <li>{{ pinjam.buku.judul }} ({{ pinjam.tanggal_pinjam }})</li>
+    {% empty %}
+        <li>Belum ada peminjaman.</li>
+    {% endfor %}
+    </ul>
+    {% endblock %}
+</body>
+</html>

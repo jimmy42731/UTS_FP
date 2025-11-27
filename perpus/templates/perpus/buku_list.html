@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Buku</title>
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>Daftar Buku</h2>
+    <a href="{% url 'buku-tambah' %}">Tambah Buku</a>
+    <ul>
+    {% for buku in object_list %}
+        <li><a href="{% url 'buku-detail' buku.pk %}">{{ buku.judul }}</a> - {{ buku.status }}</li>
+    {% empty %}
+        <li>Belum ada buku.</li>
+    {% endfor %}
+    </ul>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpus | UTS</title>
+</head>
+<body>
+    <h1>Perpustakaan</h1>
+    <nav>
+        <a href="{% url 'anggota-list' %}">Anggota</a> |
+        <a href="{% url 'buku-list' %}">Buku</a> |
+        <a href="{% url 'peminjaman-list' %}">Peminjaman</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

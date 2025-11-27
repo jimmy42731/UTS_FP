@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapus Abggota</title>
+    
+</head>
+<body>
+    {% extends 'perpus/index.html' %}
+    {% block content %}
+    <h2>Hapus Anggota</h2>
+    <p>Yakin ingin menghapus {{ object.nama_lengkap }}?</p>
+    <form method="post">
+    {% csrf_token %}
+    <button type="submit">Ya, Hapus</button>
+    </form>
+    {% endblock %}
+</body>
+</html>
